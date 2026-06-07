@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>深圳小区成交价走势看板</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <header class="topbar">
+      <div>
+        <h1>深圳小区成交价走势看板</h1>
+        <p>2011-06-06 至 2026-06-06 · 二手房成交样例与本地导入数据</p>
+      </div>
+      <div class="toolbar">
+        <label class="file-button">
+          导入 CSV
+          <input id="csvInput" type="file" accept=".csv,text/csv">
+        </label>
+        <button id="exportCsvButton" type="button">导出 CSV</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="filters" aria-label="筛选条件">
+        <label>
+          小区名称
+          <input id="communitySearch" type="search" placeholder="输入小区名">
+        </label>
+        <label>
+          时间段
+          <select id="periodSelect">
+            <option value="1">最近1年</option>
+            <option value="3">最近3年</option>
+            <option value="5" selected>最近5年</option>
+            <option value="10">最近10年</option>
+            <option value="15">最近15年</option>
+            <option value="custom">自定义日期</option>
+          </select>
+        </label>
+        <label>
+          开始日期
+          <input id="startDate" type="date" value="2021-06-06">
+        </label>
+        <label>
+          结束日期
+          <input id="endDate" type="date" value="2026-06-06">
+        </label>
+        <label>
+          行政区
+          <select id="districtSelect">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label>
+          板块/商圈
+          <select id="areaSelect">
+            <option value="">全部</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="metrics" aria-label="核心指标">
+        <article>
+          <span>成交记录</span>
+          <strong id="metricCount">0</strong>
+        </article>
+        <article>
+          <span>成交单价中位数</span>
+          <strong id="metricMedianUnit">-</strong>
+        </article>
+        <article>
+          <span>成交总价中位数</span>
+          <strong id="metricMedianTotal">-</strong>
+        </article>
+        <article>
+          <span>异常记录</span>
+          <strong id="metricAnomalies">0</strong>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel wide">
+          <div class="panel-title">
+            <h2>成交单价走势</h2>
+            <span>月度中位数，元/㎡</span>
+          </div>
+          <canvas id="unitPriceChart" height="260"></canvas>
+        </article>
+        <article class="panel wide">
+          <div class="panel-title">
+            <h2>成交总价走势</h2>
+            <span>月度中位数，万元</span>
+          </div>
+          <canvas id="totalPriceChart" height="260"></canvas>
+        </article>
+        <article class="panel">
+          <div class="panel-title">
+            <h2>成交量变化</h2>
+            <span>按月统计</span>
+          </div>
+          <canvas id="volumeChart" height="260"></canvas>
+        </article>
+        <article class="panel">
+          <div class="panel-title">
+            <h2>同板块小区价格对比</h2>
+            <span>筛选板块内小区单价中位数</span>
+          </div>
+          <canvas id="compareChart" height="260"></canvas>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-title">
+          <h2>成交明细</h2>
+          <span id="tableSummary">0 条记录</span>
+        </div>
+        <div class="table-wrap">
+          <table id="transactionsTable">
+            <thead>
+              <tr>
+                <th data-sort="community_name">小区名称</th>
+                <th data-sort="district">行政区</th>
+                <th data-sort="business_area">板块/商圈</th>
+                <th data-sort="transaction_date">成交日期</th>
+                <th data-sort="total_price_wan">总价(万)</th>
+                <th data-sort="unit_price_yuan_m2">单价(元/㎡)</th>
+                <th data-sort="building_area_m2">面积(㎡)</th>
+                <th data-sort="layout">户型</th>
+                <th data-sort="floor">楼层</th>
+                <th data-sort="source_site">来源</th>
+                <th data-sort="anomaly_flags">异常</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/sample-data.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
